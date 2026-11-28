@@ -20,7 +20,6 @@ jobs:
       - name: Fix JVM Target Compatibility
         run: |
           GRADLE_FILE=$(find . -path "*/app/build.gradle*" | head -n 1)
-          echo "Patching $GRADLE_FILE..."
           cat << 'EOF' >> "$GRADLE_FILE"
 
           tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
@@ -42,8 +41,7 @@ jobs:
       - name: Build VYNZO APK
         run: |
           PROJECT_DIR=$(dirname $(find . -name "settings.gradle*" | head -n 1))
-          echo "Building project in: $PROJECT_DIR"
-          gradle -p "$PROJECT_DIR" assembleDebug
+          gradle -p "$PROJECT_DIR" assembleDebug --info
 
       - name: Upload VYNZO APK
         uses: actions/upload-artifact@v4
