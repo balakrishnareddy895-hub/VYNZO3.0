@@ -24,7 +24,7 @@ jobs:
 
           tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
               kotlinOptions {
-                  jvmTarget = "1.8"
+                  jvmTarget = "17"
               }
           }
           EOF
@@ -41,7 +41,7 @@ jobs:
       - name: Build VYNZO APK
         run: |
           PROJECT_DIR=$(dirname $(find . -name "settings.gradle*" | head -n 1))
-          gradle -p "$PROJECT_DIR" assembleDebug --info
+          gradle -p "$PROJECT_DIR" assembleDebug
 
       - name: Upload VYNZO APK
         uses: actions/upload-artifact@v4
